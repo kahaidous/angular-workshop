@@ -1,0 +1,65 @@
+   <div class="bg-gray-50 min-h-screen py-2">
+    
+    <div class="space-y-8 m-xl px-12">
+
+      <div>
+
+        <h2 class="text-2xl font-bold text-gray-800 mt-6">01 — Interpolation</h2>
+        <p class="text-gray-500 mt-1">
+          <code class="bg-gray-100 px-2 py-1 rounded text-pink-500">{{ '{{' }} value {{ '}}' }}</code>
+          — affiche n'importe quelle expression TypeScript dans le template
+        </p>
+      </div>
+
+      <!-- ── 1. VARIABLES SIMPLES ── -->
+      <section class="bg-white rounded-xl p-6 shadow-sm border space-y-3">
+        <h3 class="font-semibold text-gray-700 text-lg">1. Variables simples</h3>
+
+        <p>Titre : <strong>{{ title }}</strong></p>
+        <p>Auteur : <strong>{{ author }}</strong></p>
+        <p>Version : <strong>{{ version }}</strong></p>
+        <p>En production : <strong>{{ isProduction }}</strong></p>
+        <p>Nombre de tâches : <strong>{{ taskCount }}</strong></p>
+      </section>
+
+      <!-- ── 2. EXPRESSIONS ── -->
+      <section class="bg-white rounded-xl p-6 shadow-sm border space-y-3">
+        <h3 class="font-semibold text-gray-700 text-lg">2. Expressions</h3>
+
+        <!-- Opérations mathématiques -->
+        <p>2 + 2 = <strong>{{ 2 + 2 }}</strong></p>
+        <p>taskCount × 2 = <strong>{{ taskCount * 2 }}</strong></p>
+        <p>taskCount > 5 ? <strong>{{ taskCount > 5 ? 'Beaucoup' : 'Peu' }}</strong></p>
+
+        <!-- Méthodes sur les types natifs -->
+        <p>Titre en majuscules : <strong>{{ title.toUpperCase() }}</strong></p>
+        <p>Titre inversé : <strong>{{ title.split('').reverse().join('') }}</strong></p>
+        <p>Longueur du titre : <strong>{{ title.length }} caractères</strong></p>
+      </section>
+
+      <!-- ── 3. METHODES DU COMPOSANT ── -->
+      <section class="bg-white rounded-xl p-6 shadow-sm border space-y-3">
+        <h3 class="font-semibold text-gray-700 text-lg">3. Méthodes du composant</h3>
+
+        <p>Salutation : <strong>{{ getGreeting() }}</strong></p>
+        <p>Statut : <strong>{{ getStatus() }}</strong></p>
+        <p>Date actuelle : <strong>{{ getCurrentDate() }}</strong></p>
+      </section>
+
+      <!-- ── 4. OBJETS ET TABLEAUX ── -->
+      <section class="bg-white rounded-xl p-6 shadow-sm border space-y-3">
+        <h3 class="font-semibold text-gray-700 text-lg">4. Objets & Tableaux</h3>
+
+        <!-- Accès aux propriétés d'un objet -->
+        <p>Nom de l'utilisateur : <strong>{{ user.name }}</strong></p>
+        <p>Email : <strong>{{ user.email }}</strong></p>
+        <p>Rôle : <strong>{{ user.role }}</strong></p>
+
+        <!-- Accès aux tableaux -->
+        <p>Première tâche : <strong>{{ tasks[0] }}</strong></p>
+        <p>Dernière tâche : <strong>{{ tasks[tasks.length - 1] }}</strong></p>
+        <p>Nombre de tâches : <strong>{{ tasks.length }}</strong></p>
+      </section>
+
+    </div>
+</div>

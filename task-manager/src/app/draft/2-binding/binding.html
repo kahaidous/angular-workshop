@@ -1,0 +1,181 @@
+   <div class="bg-gray-50 min-h-screen py-2">
+    
+    <div class="space-y-8 m-xl px-12">
+
+      <!-- ── HEADER ── -->
+      <div>
+        <h2 class="text-2xl font-bold text-gray-800">02 — Bindings</h2>
+        <p class="text-gray-500 mt-1">
+          Comment faire communiquer TypeScript et le template HTML
+        </p>
+      </div>
+
+      <!-- ── 1. PROPERTY BINDING [property] ── -->
+      <section class="bg-white rounded-xl p-6 shadow-sm border space-y-4">
+        <h3 class="font-semibold text-gray-700 text-lg">
+          1. Property Binding
+          <code class="text-pink-500 bg-pink-50 px-2 py-1 rounded text-sm ml-2">[property]="value"</code>
+        </h3>
+        <p class="text-gray-500 text-sm">TypeScript → HTML (sens unique)</p>
+
+        <!-- [value] bind la valeur de l'input -->
+        <div class="space-y-2">
+          <label class="text-sm text-gray-600">Input avec [value] :</label>
+          <input
+            [value]="inputValue"
+            class="border rounded px-3 py-2 w-full focus:outline-none focus:ring-2 focus:ring-pink-300"
+          />
+          <p class="text-xs text-gray-400">
+            ⚠️ [value] est one-way : modifier l'input ne change pas inputValue dans TS
+          </p>
+        </div>
+
+        <!-- [disabled] bind un boolean -->
+        <div class="space-y-2">
+          <label class="text-sm text-gray-600">Bouton avec [disabled] :</label>
+          <div class="flex gap-3 items-center">
+            <button
+              [disabled]="isDisabled"
+              class="bg-pink-500 text-white px-4 py-2 rounded disabled:opacity-40 disabled:cursor-not-allowed"
+            >
+              {{ isDisabled ? '🔒 Désactivé' : '✅ Actif' }}
+            </button>
+            <button
+              (click)="isDisabled = !isDisabled"
+              class="text-sm text-gray-500 underline"
+            >
+              Toggle
+            </button>
+          </div>
+        </div>
+
+        <!-- [src] sur une image -->
+        <div class="space-y-2">
+          <label class="text-sm text-gray-600">Image avec [src] :</label>
+          <img
+            [src]="imageUrl"
+            [alt]="imageAlt"
+            class="w-16 h-16 rounded-full object-cover"
+          />
+        </div>
+
+        <!-- [style] binding -->
+        <div class="space-y-2">
+          <label class="text-sm text-gray-600">Style dynamique avec [style.color] :</label>
+          <p [style.color]="textColor" [style.font-size]="fontSize">
+            Ce texte change de couleur et de taille !
+          </p>
+          <div class="flex gap-2">
+            @for (color of colors; track color) {
+              <button
+                (click)="textColor = color"
+                class="w-8 h-8 rounded-full border-2 border-white shadow"
+                [style.background-color]="color"
+              ></button>
+            }
+          </div>
+        </div>
+
+        <!-- [class] binding -->
+        <div class="space-y-2">
+          <label class="text-sm text-gray-600">Class dynamique avec [class.xxx] :</label>
+          <div class="flex gap-3">
+            <div
+              class="px-4 py-2 rounded-lg border-2 transition-all"
+              [class.border-pink-500]="isSelected"
+              [class.bg-pink-50]="isSelected"
+              [class.text-pink-600]="isSelected"
+              [class.border-gray-200]="!isSelected"
+              [class.text-gray-400]="!isSelected"
+            >
+              {{ isSelected ? '✅ Sélectionné' : 'Non sélectionné' }}
+            </div>
+            <button
+              (click)="isSelected = !isSelected"
+              class="text-sm text-gray-500 underline"
+            >
+              Toggle
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ── 2. EVENT BINDING (event) ── -->
+      <section class="bg-white rounded-xl p-6 shadow-sm border space-y-4">
+        <h3 class="font-semibold text-gray-700 text-lg">
+          2. Event Binding
+          <code class="text-purple-500 bg-purple-50 px-2 py-1 rounded text-sm ml-2">(event)="method()"</code>
+        </h3>
+        <p class="text-gray-500 text-sm">HTML → TypeScript (écoute les événements DOM)</p>
+
+        <!-- (click) -->
+        <div class="space-y-2">
+          <label class="text-sm text-gray-600">(click) :</label>
+          <div class="flex gap-3 items-center">
+            <button
+              (click)="onButtonClick()"
+              class="bg-purple-500 text-white px-4 py-2 rounded hover:bg-purple-600"
+            >
+              Clique moi
+            </button>
+            <span class="text-gray-600">Cliqué {{ clickCount }} fois</span>
+          </div>
+        </div>
+
+        <!-- (input) — écoute ce que l'utilisateur tape -->
+        <div class="space-y-2">
+          <label class="text-sm text-gray-600">(input) — écoute la frappe :</label>
+          <input
+            (input)="onInput($event)"
+            placeholder="Tape quelque chose..."
+            class="border rounded px-3 py-2 w-full focus:outline-none focus:ring-2 focus:ring-purple-300"
+          />
+          <p class="text-sm text-gray-600">
+            Tu as tapé : <strong>{{ typedText || '...' }}</strong>
+            ({{ typedText.length }} caractères)
+          </p>
+        </div>
+
+        <!-- (keydown) -->
+        <div class="space-y-2">
+          <label class="text-sm text-gray-600">(keydown.enter) — touche spécifique :</label>
+          <input
+            (keydown.enter)="onEnterPress()"
+            placeholder="Appuie sur Entrée..."
+            class="border rounded px-3 py-2 w-full focus:outline-none focus:ring-2 focus:ring-purple-300"
+          />
+          <p class="text-sm text-gray-600">{{ enterMessage }}</p>
+        </div>
+
+      </section>
+
+      <!-- ── 3. TWO-WAY BINDING [(ngModel)] ── -->
+      <section class="bg-white rounded-xl p-6 shadow-sm border space-y-4">
+        <h3 class="font-semibold text-gray-700 text-lg">
+          3. Two-way Binding
+          <code class="text-green-600 bg-green-50 px-2 py-1 rounded text-sm ml-2">[(ngModel)]="value"</code>
+        </h3>
+        <p class="text-gray-500 text-sm">
+          HTML ↔ TypeScript (les deux sens en même temps) — nécessite FormsModule
+        </p>
+
+        <div class="space-y-3">
+          <input
+            [(ngModel)]="taskName"
+            placeholder="Nom de la tâche..."
+            class="border rounded px-3 py-2 w-full focus:outline-none focus:ring-2 focus:ring-green-300"
+          />
+          <!-- La valeur dans le template reflète instantanément ce qui est tapé -->
+          <div class="bg-green-50 rounded-lg p-3">
+            <p class="text-sm text-gray-600">
+              Valeur en temps réel :
+              <strong class="text-green-600">{{ taskName || 'Tape quelque chose...' }}</strong>
+            </p>
+            <p class="text-xs text-gray-400 mt-1">
+              Longueur : {{ taskName.length }} / 50 caractères
+            </p>
+          </div>
+        </div>
+      </section>
+    </div>
+</div>

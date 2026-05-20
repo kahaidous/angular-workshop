@@ -1,0 +1,70 @@
+ <div
+      class="bg-white rounded-xl p-4 shadow-sm border border-gray-100
+             hover:shadow-md transition-shadow space-y-3"
+    >
+
+      <!-- Header : titre + priority -->
+      <div class="flex items-start justify-between">
+        <h3 class="font-semibold text-gray-800">{{ task().title }}</h3>
+
+        <!-- Priority badge via @switch -->
+        @switch (task().priority) {
+          @case ('HIGH') {
+            <span class="text-xs bg-red-100 text-red-600 px-2 py-1 rounded-full">
+              🔥 High
+            </span>
+          }
+          @case ('MEDIUM') {
+            <span class="text-xs bg-yellow-100 text-yellow-600 px-2 py-1 rounded-full">
+              ⚡ Medium
+            </span>
+          }
+          @case ('LOW') {
+            <span class="text-xs bg-gray-100 text-gray-500 px-2 py-1 rounded-full">
+              🌱 Low
+            </span>
+          }
+        }
+      </div>
+
+ 
+      <!-- Status badge -->
+      <div class="flex items-center justify-between">
+        @switch (task().status) {
+          @case ('TODO') {
+            <span class="text-xs bg-gray-100 text-gray-600 px-2 py-1 rounded-full">
+              📋 Todo
+            </span>
+          }
+          @case ('IN_PROGRESS') {
+            <span class="text-xs bg-blue-100 text-blue-600 px-2 py-1 rounded-full">
+              ⚙️ In Progress
+            </span>
+          }
+          @case ('DONE') {
+            <span class="text-xs bg-green-100 text-green-600 px-2 py-1 rounded-full">
+              ✅ Done
+            </span>
+          }
+        }
+
+        <!-- Actions — émettent des events vers le parent -->
+        <div class="flex gap-2">
+          <button
+            (click)="onToggle.emit(task().id)"
+            class="text-xs px-3 py-1 bg-blue-50 text-blue-600
+                   rounded-lg hover:bg-blue-100 transition-colors"
+          >
+            Toggle
+          </button>
+          <button
+            (click)="onDelete.emit(task().id)"
+            class="text-xs px-3 py-1 bg-red-50 text-red-500
+                   rounded-lg hover:bg-red-100 transition-colors"
+          >
+            🗑 Delete
+          </button>
+        </div>
+      </div>
+
+    </div>

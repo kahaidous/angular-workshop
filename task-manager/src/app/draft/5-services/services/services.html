@@ -1,0 +1,185 @@
+<div class="bg-gray-50 min-h-screen py-2">
+    
+  <div class="space-y-8 m-xl px-12">
+
+      <!-- ── HEADER ── -->
+      <div>
+        <h2 class="text-2xl font-bold text-gray-800">06 — Services + inject()</h2>
+        <p class="text-gray-500 mt-1">
+          Séparer la logique métier des composants
+        </p>
+      </div>
+
+      <!-- ── EXPLICATION inject() ── -->
+      <div class="bg-gray-900 rounded-xl p-5">
+        <p class="text-gray-400 text-sm mb-3">
+          Deux façons d'injecter un service :
+        </p>
+        <div class="grid grid-cols-2 gap-4">
+          <div>
+            <p class="text-red-400 text-xs mb-2">
+              ❌ Ancienne façon (constructor)
+            </p>
+            <pre class="text-sm text-gray-300"><code>export class MyComponent {{ '{' }}
+  constructor(
+    private taskService: TaskService
+  ) {{ '}' }}
+{{ '}' }}</code></pre>
+          </div>
+          <div>
+            <p class="text-green-400 text-xs mb-2">
+              ✅ Moderne (inject)
+            </p>
+            <pre class="text-sm text-gray-300"><code>export class MyComponent {{ '{' }}
+
+  taskService = <span class="text-pink-400">inject</span>(TaskService);
+
+{{ '}' }}</code></pre>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── STATS ── -->
+      <div class="grid grid-cols-5 gap-3">
+        @for (stat of stats; track stat.label) {
+          <div class="bg-white rounded-xl p-4 text-center shadow-sm border">
+            <p class="text-2xl font-bold" [class]="stat.color">
+              {{ stat.value() }}
+            </p>
+            <p class="text-xs text-gray-500 mt-1">{{ stat.label }}</p>
+          </div>
+        }
+      </div>
+
+      <!-- ── FILTRES ── -->
+      <div class="flex gap-2">
+        @for (filter of filters; track filter.value) {
+          <button
+            (click)="taskService.setFilter(filter.value)"
+            class="px-4 py-2 rounded-full text-sm font-medium transition-all"
+            [class.bg-pink-500]="taskService.activeFilter() === filter.value"
+            [class.text-white]="taskService.activeFilter() === filter.value"
+            [class.bg-gray-100]="taskService.activeFilter() !== filter.value"
+            [class.text-gray-600]="taskService.activeFilter() !== filter.value"
+          >
+            {{ filter.label }}
+            <span class="ml-1 text-xs opacity-70">
+              ({{ filter.count() }})
+            </span>
+          </button>
+        }
+      </div>
+
+      <!-- ── LISTE ── -->
+      <div class="space-y-3">
+        @for (task of taskService.filteredTasks(); track task.id) {
+          <div class="bg-white rounded-xl p-4 shadow-sm border flex items-center justify-between">
+
+            <div class="space-y-1">
+              <p class="font-semibold text-gray-800">{{ task.title }}</p>
+              <p class="text-sm text-gray-500">{{ task.description }}</p>
+              <div class="flex gap-2">
+
+                @switch (task.status) {
+                  @case ('TODO') {
+                    <span class="text-xs bg-gray-100 text-gray-600 px-2 py-1 rounded-full">
+                      📋 Todo
+                    </span>
+                  }
+                  @case ('IN_PROGRESS') {
+                    <span class="text-xs bg-blue-100 text-blue-600 px-2 py-1 rounded-full">
+                      ⚙️ In Progress
+                    </span>
+                  }
+                  @case ('DONE') {
+                    <span class="text-xs bg-green-100 text-green-600 px-2 py-1 rounded-full">
+                      ✅ Done
+                    </span>
+                  }
+                }
+
+                @switch (task.priority) {
+                  @case ('HIGH') {
+                    <span class="text-xs bg-red-100 text-red-600 px-2 py-1 rounded-full">
+                      🔥 High
+                    </span>
+                  }
+                  @case ('MEDIUM') {
+                    <span class="text-xs bg-yellow-100 text-yellow-600 px-2 py-1 rounded-full">
+                      ⚡ Medium
+                    </span>
+                  }
+                  @case ('LOW') {
+                    <span class="text-xs bg-gray-100 text-gray-500 px-2 py-1 rounded-full">
+                      🌱 Low
+                    </span>
+                  }
+                }
+
+              </div>
+            </div>
+
+            <div class="flex gap-2">
+              <button
+                (click)="taskService.toggleStatus(task.id)"
+                class="text-xs px-3 py-1 bg-blue-50 text-blue-600 rounded-lg hover:bg-blue-100"
+              >
+                Toggle
+              </button>
+              <button
+                (click)="taskService.deleteTask(task.id)"
+                class="text-xs px-3 py-1 bg-red-50 text-red-500 rounded-lg hover:bg-red-100"
+              >
+                🗑
+              </button>
+            </div>
+
+          </div>
+        } @empty {
+          <div class="text-center py-12 text-gray-400">
+            <p class="text-4xl mb-3">📭</p>
+            <p>Aucune tâche pour ce filtre</p>
+          </div>
+        }
+      </div>
+
+      <!-- ── FORMULAIRE AJOUT ── -->
+      <div class="bg-white rounded-xl p-6 shadow-sm border space-y-4">
+        <h3 class="font-semibold text-gray-700">Ajouter une tâche</h3>
+
+        <input
+          [(ngModel)]="newTitle"
+          placeholder="Titre de la tâche..."
+          class="w-full border rounded-lg px-3 py-2 focus:outline-none
+                 focus:ring-2 focus:ring-pink-300"
+        />
+
+        <div class="flex gap-2">
+          @for (p of priorities; track p.value) {
+            <button
+              (click)="selectedPriority = p.value"
+              class="flex-1 py-2 rounded-lg text-sm font-medium transition-all border"
+              [class.border-pink-500]="selectedPriority === p.value"
+              [class.bg-pink-50]="selectedPriority === p.value"
+              [class.text-pink-600]="selectedPriority === p.value"
+              [class.border-gray-200]="selectedPriority !== p.value"
+              [class.text-gray-500]="selectedPriority !== p.value"
+            >
+              {{ p.label }}
+            </button>
+          }
+        </div>
+
+        <button
+          (click)="addTask()"
+          [disabled]="!newTitle.trim()"
+          class="w-full bg-pink-500 text-white py-3 rounded-xl font-semibold
+                 hover:bg-pink-600 disabled:opacity-40 disabled:cursor-not-allowed
+                 transition-colors"
+        >
+          + Ajouter
+        </button>
+      </div>
+
+    </div>
+</div>

@@ -1,0 +1,257 @@
+   <div class="bg-gray-50 min-h-screen py-2">
+    
+    <div class="space-y-8 m-xl px-12">
+      <!-- ── HEADER ── -->
+      <div>
+        <h2 class="text-2xl font-bold text-gray-800">03 — Signals</h2>
+      </div>
+
+      <!-- ── 1. signal() ── -->
+      <section class="bg-white rounded-xl p-6 shadow-sm border space-y-4">
+        <h3 class="font-semibold text-gray-700 text-lg">
+          1. <code class="text-pink-500 bg-pink-50 px-2 py-1 rounded">signal()</code>
+          — valeur réactive
+        </h3>
+
+        <div class="grid grid-cols-2 gap-6">
+
+          <!-- Compteur simple -->
+          <div class="bg-gray-50 rounded-lg p-4 space-y-3">
+            <p class="text-sm font-medium text-gray-600">Compteur</p>
+            <p class="text-5xl font-bold text-pink-500 text-center">
+              {{ count() }}
+            </p>
+            <div class="flex gap-2 justify-center">
+              <button
+                (click)="decrement()"
+                class="w-10 h-10 bg-gray-200 rounded-full text-xl font-bold hover:bg-gray-300"
+              >
+                −
+              </button>
+              <button
+                (click)="reset()"
+                class="px-4 h-10 bg-gray-200 rounded-full text-sm hover:bg-gray-300"
+              >
+                Reset
+              </button>
+              <button
+                (click)="increment()"
+                class="w-10 h-10 bg-pink-500 text-white rounded-full text-xl font-bold hover:bg-pink-600"
+              >
+                +
+              </button>
+            </div>
+          </div>
+
+          <!-- Les 2 façons de modifier un signal -->
+          <div class="bg-gray-50 rounded-lg p-4 space-y-3">
+            <p class="text-sm font-medium text-gray-600">2 façons de modifier</p>
+            <div class="space-y-2 text-sm">
+              <div class="bg-white rounded p-2 border">
+                <code class="text-pink-500">.set(valeur)</code>
+                <p class="text-gray-500 text-xs mt-1">Remplace la valeur directement</p>
+                <button
+                  (click)="count.set(42)"
+                  class="mt-2 text-xs bg-pink-100 text-pink-600 px-2 py-1 rounded hover:bg-pink-200"
+                >
+                  set(42)
+                </button>
+              </div>
+              <div class="bg-white rounded p-2 border">
+                <code class="text-purple-500">.update(fn)</code>
+                <p class="text-gray-500 text-xs mt-1">Modifie depuis l'ancienne valeur</p>
+                <button
+                  (click)="count.update(v => v * 2)"
+                  class="mt-2 text-xs bg-purple-100 text-purple-600 px-2 py-1 rounded hover:bg-purple-200"
+                >
+                  update(v => v * 2)
+                </button>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- ── 2. computed() ── -->
+      <section class="bg-white rounded-xl p-6 shadow-sm border space-y-4">
+        <h3 class="font-semibold text-gray-700 text-lg">
+          2. <code class="text-purple-500 bg-purple-50 px-2 py-1 rounded">computed()</code>
+          — valeur dérivée automatique
+        </h3>
+        <p class="text-gray-500 text-sm">
+          Se recalcule automatiquement quand les signals dont il dépend changent
+        </p>
+
+        <div class="grid grid-cols-3 gap-3">
+          <div class="bg-purple-50 rounded-lg p-4 text-center">
+            <p class="text-xs text-gray-500 mb-1">count()</p>
+            <p class="text-3xl font-bold text-purple-600">{{ count() }}</p>
+          </div>
+          <div class="bg-purple-50 rounded-lg p-4 text-center">
+            <p class="text-xs text-gray-500 mb-1">doubled()</p>
+            <p class="text-3xl font-bold text-purple-600">{{ doubled() }}</p>
+          </div>
+          <div class="bg-purple-50 rounded-lg p-4 text-center">
+            <p class="text-xs text-gray-500 mb-1">squared()</p>
+            <p class="text-3xl font-bold text-purple-600">{{ squared() }}</p>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <div class="bg-gray-50 rounded-lg p-3 text-center">
+            <p class="text-xs text-gray-500 mb-1">isPositive()</p>
+            <p class="text-lg font-bold" [class.text-green-500]="isPositive()" [class.text-red-500]="!isPositive()">
+              {{ isPositive() ? '✅ Positif' : '❌ Négatif' }}
+            </p>
+          </div>
+          <div class="bg-gray-50 rounded-lg p-3 text-center">
+            <p class="text-xs text-gray-500 mb-1">label()</p>
+            <p class="text-lg font-bold text-gray-700">{{ label() }}</p>
+          </div>
+        </div>
+
+        <!-- Code affiché -->
+        <div class="bg-gray-900 rounded-lg p-4 text-sm">
+          <pre class="text-gray-300"><code>count   = <span class="text-pink-400">signal</span>(0);
+
+            doubled  = <span class="text-purple-400">computed</span>(() => this.count() * 2);
+            squared  = <span class="text-purple-400">computed</span>(() => this.count() ** 2);
+            isPositive = <span class="text-purple-400">computed</span>(() => this.count() > 0);
+            label    = <span class="text-purple-400">computed</span>(() =>
+            this.count() > 10 ? '🔥 Haut'  :
+            this.count() > 0  ? '👍 Normal' : '❄️ Bas'
+                );</code></pre>
+        </div>
+      </section>
+
+      <!-- ── 3. effect() ── -->
+      <section class="bg-white rounded-xl p-6 shadow-sm border space-y-4">
+        <h3 class="font-semibold text-gray-700 text-lg">
+          3. <code class="text-green-600 bg-green-50 px-2 py-1 rounded">effect()</code>
+          — effets de bord automatiques
+        </h3>
+        <p class="text-gray-500 text-sm">
+          S'exécute automatiquement quand un signal change — parfait pour les logs, localStorage, etc.
+        </p>
+
+        <div class="bg-gray-900 rounded-lg p-4 text-sm">
+          <pre class="text-gray-300"><code><span class="text-green-400">effect</span>(() => {{ '{' }}
+  <span class="text-gray-500">// se ré-exécute à chaque changement de count()</span>
+  console.log(<span class="text-yellow-300">'count changed:'</span>, this.count());
+  localStorage.setItem(<span class="text-yellow-300">'count'</span>, String(this.count()));
+{{ '}' }});</code></pre>
+        </div>
+
+        <!-- Log en temps réel -->
+        <div class="space-y-2">
+          <p class="text-sm text-gray-600">
+            Log en temps réel (ouvre la console aussi) :
+          </p>
+          <div class="bg-gray-900 rounded-lg p-3 h-32 overflow-y-auto space-y-1">
+            @for (log of effectLogs(); track $index) {
+              <p class="text-xs font-mono"
+                [class.text-green-400]="log.includes('positif')"
+                [class.text-red-400]="log.includes('négatif')"
+                [class.text-yellow-400]="log.includes('zéro')"
+                [class.text-gray-400]="!log.includes('positif') && !log.includes('négatif') && !log.includes('zéro')"
+              >
+                {{ log }}
+              </p>
+            }
+          </div>
+        </div>
+      </section>
+
+      <!-- ── 4. signal() avec des tableaux ── -->
+      <section class="bg-white rounded-xl p-6 shadow-sm border space-y-4">
+        <h3 class="font-semibold text-gray-700 text-lg">
+          4. <code class="text-pink-500 bg-pink-50 px-2 py-1 rounded">signal&lt;T[]&gt;()</code>
+          — tableaux réactifs
+        </h3>
+        <p class="text-gray-500 text-sm">
+          ⚠️ Toujours retourner un nouveau tableau — ne jamais muter directement
+        </p>
+
+        <!-- Input + bouton -->
+        <div class="flex gap-2">
+          <input
+            [value]="newItem"
+            (input)="newItem = $any($event.target).value"
+            (keydown.enter)="addItem()"
+            placeholder="Nouvelle tâche..."
+            class="flex-1 border rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-pink-300"
+          />
+          <button
+            (click)="addItem()"
+            class="bg-pink-500 text-white px-4 py-2 rounded-lg hover:bg-pink-600"
+          >
+            Ajouter
+          </button>
+        </div>
+
+        <!-- Stats computed -->
+        <div class="flex gap-3 text-sm">
+          <span class="bg-gray-100 px-3 py-1 rounded-full text-gray-600">
+            Total : <strong>{{ items().length }}</strong>
+          </span>
+          <span class="bg-pink-100 px-3 py-1 rounded-full text-pink-600">
+            Pair : <strong>{{ evenCount() }}</strong>
+          </span>
+          <span class="bg-purple-100 px-3 py-1 rounded-full text-purple-600">
+            Impair : <strong>{{ oddCount() }}</strong>
+          </span>
+        </div>
+
+        <!-- Liste -->
+        <div class="space-y-2">
+          @for (item of items(); track item.id) {
+            <div class="flex items-center justify-between bg-gray-50 rounded-lg px-4 py-2">
+              <div class="flex items-center gap-3">
+                <!-- $index accessible via let -->
+                <span class="text-xs text-gray-400 w-5">{{ item.id }}</span>
+                <span [class.line-through]="item.done" [class.text-gray-400]="item.done">
+                  {{ item.label }}
+                </span>
+              </div>
+              <div class="flex gap-2">
+                <button
+                  (click)="toggleItem(item.id)"
+                  class="text-xs px-2 py-1 rounded"
+                  [class.bg-green-100]="!item.done"
+                  [class.text-green-600]="!item.done"
+                  [class.bg-gray-100]="item.done"
+                  [class.text-gray-400]="item.done"
+                >
+                  {{ item.done ? 'Annuler' : '✓ Fait' }}
+                </button>
+                <button
+                  (click)="removeItem(item.id)"
+                  class="text-xs px-2 py-1 bg-red-100 text-red-500 rounded hover:bg-red-200"
+                >
+                  ✕
+                </button>
+              </div>
+            </div>
+          } @empty {
+            <p class="text-center text-gray-400 py-4">
+              Aucune tâche — ajoutes-en une !
+            </p>
+          }
+        </div>
+
+        <!-- Code -->
+        <div class="bg-gray-900 rounded-lg p-4 text-sm">
+          <pre class="text-gray-300"><code><span class="text-gray-500">// ✅ Correct — nouveau tableau</span>
+items.<span class="text-pink-400">update</span>(list => [...list, newItem]);
+
+<span class="text-gray-500">// ✅ Supprimer</span>
+items.<span class="text-pink-400">update</span>(list => list.filter(i => i.id !== id));
+
+<span class="text-gray-500">// ❌ Interdit — mutation directe</span>
+items().push(newItem); <span class="text-red-400">// Angular ne détecte pas le changement !</span></code></pre>
+        </div>
+      </section>
+
+     
+</div>

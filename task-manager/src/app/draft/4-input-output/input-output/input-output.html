@@ -1,0 +1,109 @@
+<div class="bg-gray-50 min-h-screen py-2">
+    
+  <div class="space-y-8 m-xl px-12">
+
+      <!-- ── HEADER ── -->
+      <div>
+        <h2 class="text-2xl font-bold text-gray-800">05 — input() / output()</h2>
+        <p class="text-gray-500 mt-1">
+          Communication parent ↔ enfant entre composants
+        </p>
+      </div>
+
+      <div class="grid grid-cols-2 gap-4">
+        <div class="bg-pink-50 border border-pink-100 rounded-xl p-4">
+          <code class="text-pink-600 font-bold">input()</code>
+          <p class="text-sm text-gray-600 mt-2">
+            Le <strong>parent envoie</strong> des données vers l'enfant.
+            Comme les props en React.
+          </p>
+          <div class="bg-white rounded-lg p-3 mt-3 text-xs font-mono text-gray-700">
+            <p class="text-gray-400">// Enfant — déclare l'input</p>
+            <p>task = <span class="text-pink-500">input</span>.required&lt;Task&gt;();</p>
+            <br/>
+            <p class="text-gray-400">// Parent — passe la valeur</p>
+            <p>&lt;app-task-card <span class="text-pink-500">[task]</span>="myTask" /&gt;</p>
+          </div>
+        </div>
+
+        <div class="bg-purple-50 border border-purple-100 rounded-xl p-4">
+          <code class="text-purple-600 font-bold">output()</code>
+          <p class="text-sm text-gray-600 mt-2">
+            L'<strong>enfant notifie</strong> le parent via un événement.
+            Comme les callbacks en React.
+          </p>
+          <div class="bg-white rounded-lg p-3 mt-3 text-xs font-mono text-gray-700">
+            <p class="text-gray-400">// Enfant — émet l'event</p>
+            <p>onDelete = <span class="text-purple-500">output</span>&lt;number&gt;();</p>
+            <p>onDelete.<span class="text-purple-500">emit</span>(task().id);</p>
+            <br/>
+            <p class="text-gray-400">// Parent — écoute l'event</p>
+            <p>&lt;app-task-card <span class="text-purple-500">(onDelete)</span>="delete($event)" /&gt;</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── STATS (computed depuis le signal) ── -->
+      <div class="grid grid-cols-4 gap-3">
+        <div class="bg-white rounded-xl p-4 text-center shadow-sm border">
+          <p class="text-3xl font-bold text-gray-800">{{ total() }}</p>
+          <p class="text-xs text-gray-500 mt-1">Total</p>
+        </div>
+        <div class="bg-white rounded-xl p-4 text-center shadow-sm border">
+          <p class="text-3xl font-bold text-blue-500">{{ inProgress() }}</p>
+          <p class="text-xs text-gray-500 mt-1">In Progress</p>
+        </div>
+        <div class="bg-white rounded-xl p-4 text-center shadow-sm border">
+          <p class="text-3xl font-bold text-green-500">{{ done() }}</p>
+          <p class="text-xs text-gray-500 mt-1">Done</p>
+        </div>
+        <div class="bg-white rounded-xl p-4 text-center shadow-sm border">
+          <p class="text-3xl font-bold text-red-500">{{ highPriority() }}</p>
+          <p class="text-xs text-gray-500 mt-1">High Priority</p>
+        </div>
+      </div>
+
+      <!-- ── LISTE DE TÂCHES ── -->
+      <div class="space-y-3">
+        @for (task of tasks(); track task.id) {
+          <app-task-card
+            [task]="task"
+            (onDelete)="deleteTask($event)"
+            (onToggle)="toggleTask($event)"
+          />
+
+        } @empty {
+          <div class="text-center py-16 text-gray-400">
+            <p class="text-5xl mb-4">📭</p>
+            <p class="text-lg">Aucune tâche !</p>
+          </div>
+        }
+      </div>
+
+      <!-- ── ADD TASK ── -->
+      <button
+        (click)="addTask()"
+        class="w-full bg-pink-500 hover:bg-pink-600 text-white
+               font-semibold py-3 rounded-xl transition-colors"
+      >
+        + Ajouter une tâche
+      </button>
+
+      <!-- ── LOG des events reçus ── -->
+      <div class="bg-gray-900 rounded-xl p-4">
+        <p class="text-gray-400 text-sm mb-3">
+          📡 Events reçus par le parent :
+        </p>
+        <div class="space-y-1 max-h-32 overflow-y-auto">
+          @for (log of eventLogs(); track $index) {
+            <p class="text-xs font-mono text-green-400">{{ log }}</p>
+          } @empty {
+            <p class="text-xs text-gray-600">
+              Clique sur Toggle ou Delete pour voir les events...
+            </p>
+          }
+        </div>
+      </div>
+
+    </div>
+</div>
