@@ -68,13 +68,6 @@ task-manager/
 │   │   └── models/
 │   │       └── task.model.ts             ← Task, TaskStatus, TaskPriority
 │   │
-│   ├── 📁 features/
-│   │   └── tasks/
-│   │       ├── task-list/                ← Main list component
-│   │       ├── task-card/                ← Single task (input/output)
-│   │       ├── task-form/                ← Reactive Form
-│   │       └── task.service.ts           ← HTTP + Signals
-│   │
 │   ├── app.component.ts                  ← Workshop navigation menu
 │   └── app.routes.ts                     ← Routing config
 │
